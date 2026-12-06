@@ -1,0 +1,47 @@
+#separator:tab
+#html:false
+#notetype:Basic
+#deck:Algo
+#tags column:3
+Java : longueur d'un tableau, d'une String, d'une List ?	arr.length (champ, sans parenthèses) ; s.length() ; list.size().	api-java string
+Java : que compte exactement s.length() ? Que vaut "😀".length() ?	Le nombre d'unités de code UTF-16 (« code units »), pas de caractères visibles. Un emoji hors du plan de base en occupe 2, donc 2. (Javadoc 25, String.length)	api-java string piege
+Java : s.charAt(i) renvoie quoi, pour quels i ? Et hors de ces bornes ?	Le char d'indice i, pour i de 0 à length() - 1. Sinon IndexOutOfBoundsException (i négatif ou ≥ length()). (Javadoc 25, String.charAt)	api-java string
+Java : que renvoie s.toCharArray() ? Modifier le résultat change-t-il s ?	Un tableau nouvellement alloué, de longueur length(), rempli avec les caractères de s. C'est une copie : s ne change pas. (Javadoc 25, String.toCharArray)	api-java string
+Java : parcourir une String s en lecture seule, toCharArray() ou charAt(i) ? Pourquoi ?	charAt(i) : aucune copie, espace auxiliaire O(1). toCharArray() alloue un nouveau tableau de length() cases : O(n) en espace, utile seulement pour modifier.	api-java string piege
+Java : s.substring(2, 5) contient quels indices ? Quelle longueur ?	2, 3 et 4 : début inclus, fin exclue ; longueur fin - début = 3. s.substring(2) va jusqu'à la fin. IndexOutOfBoundsException si début < 0, fin > length() ou début > fin. (Javadoc 25, String.substring)	api-java string predire
+Java : comparer le contenu de deux String a et b ?	a.equals(b) : vrai si et seulement si b n'est pas null et représente la même suite de caractères. a == b compare les références. (Javadoc 25, String.equals)	api-java string piege
+Java : reconstruire une String depuis un char[] cs ? Modifier cs ensuite change-t-il la String ?	new String(cs) ou String.valueOf(cs). Non : le contenu du tableau est copié. (Javadoc 25, String(char[]) et String.valueOf(char[]))	api-java string
+Java : position de la première occurrence de "ab" dans s ? Et si absente ?	s.indexOf("ab") ; -1 si absente. (Javadoc 25, String.indexOf)	api-java string
+Java : que renvoie "a,b,,".split(",") ? Pourquoi ?	["a", "b"] : split(regex) équivaut à split(regex, 0), qui retire les chaînes vides en fin de tableau. L'argument est une expression régulière : s.split("\\.") pour un point. (Javadoc 25, String.split)	api-java string piege predire
+Java : s.isEmpty() ou s.isBlank() ?	isEmpty() : vrai si length() vaut 0. isBlank() : vrai si vide ou fait seulement d'espaces blancs. (Javadoc 25, String)	api-java string
+Java : pourquoi "TITLE".toLowerCase() peut-il ne pas donner "title" ? Que faire ?	String.toLowerCase() dépend de la locale par défaut : en turc, le I devient un ı sans point. Pour un texte indépendant de la langue : toLowerCase(Locale.ROOT). (Javadoc 25, String.toLowerCase)	api-java string piege
+Java : un char c est-il une lettre ou un chiffre ?	Character.isLetterOrDigit(c), vrai si et seulement si Character.isLetter(c) ou Character.isDigit(c) est vrai. (Javadoc 25, Character.isLetterOrDigit)	api-java character
+Java : Character.isDigit('٣') (chiffre arabe-indien) et Character.isLetter('é') renvoient quoi ?	true et true : ces méthodes suivent les catégories Unicode, pas l'ASCII. isDigit = catégorie DECIMAL_DIGIT_NUMBER (dont '0'–'9', arabes-indiens, devanagari, pleine chasse). Si l'énoncé veut l'ASCII seul, vérifier ses contraintes. (Javadoc 25, Character.isDigit, isLetter)	api-java character piege
+Java : mettre un char c en minuscule ? Et s'il n'a pas de minuscule ?	Character.toLowerCase(c), d'après les données Unicode (UnicodeData) ; renvoie c lui-même s'il n'a pas d'équivalent minuscule. Aussi Character.toUpperCase(c). (Javadoc 25, Character.toLowerCase)	api-java character
+Java : Character.toLowerCase(c) ou String.toLowerCase() pour un texte ?	La Javadoc recommande String.toLowerCase() en général : elle gère la locale, le contexte et les correspondances d'un caractère vers plusieurs, ce que les méthodes de Character ne font pas. Character.toLowerCase suffit pour comparer caractère par caractère. (Javadoc 25, Character.toLowerCase)	api-java character
+Java : que renvoie Character.compare(x, y) ? Pour tester si deux char sont différents ?	0 si x == y, un nombre négatif si x < y, positif si x > y (comparaison numérique). Pour l'égalité, a != b suffit : un char est un type primitif. compare sert aux comparateurs. (Javadoc 25, Character.compare)	api-java character
+Java : Character.isLetter(char) ou Character.isLetter(int) ? Quelle différence ?	Les versions char ne gèrent pas les caractères supplémentaires (hors plan de base, codés sur 2 char) ; les versions int, qui prennent un code point, les gèrent tous. Vrai pour isLetter, isDigit, isLetterOrDigit, toLowerCase. (Javadoc 25, Character)	api-java character piege
+Java : valeur entière du caractère chiffre '7' ?	'7' - '0' vaut 7 (arithmétique sur les codes des caractères).	api-java character trous
+Java : indice de la lettre minuscule c dans l'alphabet (pour un tableau int[26]) ?	c - 'a', de 0 pour 'a' à 25 pour 'z'.	api-java character trous
+Java : construire une String caractère par caractère sans recopier à chaque ajout ?	StringBuilder sb = new StringBuilder(); sb.append(c); puis sb.toString().	api-java stringbuilder
+Java : retourner une String s ?	new StringBuilder(s).reverse().toString().	api-java stringbuilder
+Java : retirer le dernier caractère d'un StringBuilder sb ?	sb.deleteCharAt(sb.length() - 1); (aussi sb.setCharAt(i, c) et sb.insert(i, x)).	api-java stringbuilder
+Java : trier un int[] a ? Une partie de a, de i inclus à j exclu ?	Arrays.sort(a) ; Arrays.sort(a, i, j).	api-java arrays
+Java : trier un int[] dans l'ordre décroissant avec un comparateur ?	Impossible directement : un comparateur exige des objets. Trier puis lire à l'envers, ou passer par Integer[].	api-java arrays piege
+Java : trier un int[][] intervals par premier élément ?	Arrays.sort(intervals, (x, y) -> Integer.compare(x[0], y[0])); (chaque int[] est un objet).	api-java arrays trous
+Java : copier les éléments d'indices i à j - 1 d'un tableau a ?	Arrays.copyOfRange(a, i, j) : fin exclue.	api-java arrays
+Java : remplir un tableau a avec la valeur -1 ? L'afficher lisiblement ?	Arrays.fill(a, -1) ; Arrays.toString(a).	api-java arrays
+Java : List<Integer> list, list.remove(1) retire quoi ?	L'élément d'indice 1. Pour retirer la valeur 1 : list.remove(Integer.valueOf(1)).	api-java list piege
+Java : trier une List, puis l'inverser ?	Collections.sort(list) (ou list.sort(null)) ; Collections.reverse(list).	api-java list
+Java : List.of(1, 2, 3).add(4) ?	UnsupportedOperationException : List.of renvoie une liste immuable. Pour modifier : new ArrayList<>(List.of(...)).	api-java list piege
+Java : compter les occurrences dans une Map<Character, Integer> count, en une ligne ?	count.merge(c, 1, Integer::sum); ou count.put(c, count.getOrDefault(c, 0) + 1);	api-java map trous
+Java : regrouper des valeurs par clé dans une Map<String, List<String>> groups ?	groups.computeIfAbsent(key, k -> new ArrayList<>()).add(value);	api-java map trous
+Java : parcourir les clés et les valeurs d'une Map m ?	for (Map.Entry<K, V> e : m.entrySet()) { e.getKey(); e.getValue(); }	api-java map
+Java : que renvoie set.add(x) si x est déjà présent ?	false : utile pour détecter un doublon en une seule opération.	api-java set predire
+Java : quelle classe pour une pile ? Ses trois méthodes ?	Deque<Integer> st = new ArrayDeque<>(); push, pop, peek. Éviter la classe Stack, héritée de Vector.	api-java deque
+Java : quelle classe pour une file ? Ses trois méthodes ?	Queue<Integer> q = new ArrayDeque<>(); offer, poll, peek (poll et peek renvoient null si vide).	api-java deque
+Java : PriorityQueue par défaut, tas min ou tas max ? Comment obtenir l'autre ?	Tas min. Tas max : new PriorityQueue<>(Collections.reverseOrder()).	api-java priorityqueue
+Java : pourquoi éviter le comparateur (a, b) -> a - b ?	a - b peut dépasser la capacité d'un int et inverser le signe. Utiliser Integer.compare(a, b).	api-java piege
+Java : plus grand et plus petit int ? Que vaut Integer.MAX_VALUE + 1 ?	Integer.MAX_VALUE et Integer.MIN_VALUE ; MAX_VALUE + 1 vaut MIN_VALUE (dépassement silencieux).	api-java integer predire
+Java : milieu de lo et hi sans dépassement ?	lo + (hi - lo) / 2, plutôt que (lo + hi) / 2.	api-java integer trous
+Java : convertir "42" en int, et 42 en String ?	Integer.parseInt("42") ; String.valueOf(42).	api-java integer

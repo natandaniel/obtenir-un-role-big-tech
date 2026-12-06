@@ -1,0 +1,15 @@
+# Consignes de travail avec Claude
+
+Copie, au 6 décembre 2026, de ce que Claude garde en mémoire sur la façon de travailler dans ce projet.
+
+- Consigne générale (20 nov. 2026) : veut réfléchir par lui-même ; Claude le guide dans l'exercice (cadre, docs et sources de référence), il cherche et propose, Claude le corrige et le reprend, sans jamais lui donner la solution directement ; s'il n'y arrive vraiment pas, il le signale, et Claude explique alors la ou une solution en s'assurant qu'il a bien compris. Objectif : acquérir les connaissances et rester maître.
+- Délégation (21 nov. 2026) : l'essentiel pour lui est de réfléchir avec Claude qui le questionne et le challenge ; il délègue à Claude la rédaction de ce qui consigne les conclusions (fiches, notes, décisions, entrées de glossaire), ainsi qu'une fiche de méthode de réflexion (questions à se poser, critères de décision) servant de pense-bête et de base d'article.
+- Fiches (22 nov. 2026) : fiches génériques, réutilisables dans n'importe quel domaine, pour mémoriser et retrouver ses acquis (exemples et pièges propres à un projet hors de la fiche), déclinées dans les formats du parcours algorithmique (fiche synthétique, notes essentielles, cartes Anki).
+- Séances de tuteur (22 nov. 2026) : une seule question à la fois, jamais plusieurs dans le même message ; quand il propose une modélisation, attend aussi la recommandation argumentée de Claude, pas seulement un accord.
+- Fils rouges (22 nov. 2026) : la vraie valeur et la vraie difficulté sont de savoir quelles questions se poser ; toutes les questions posées pendant un fil rouge sont consignées (journal du fil rouge), ainsi que la méthode pour les trouver.
+- Conception (29 nov. 2026) : ne cherche qu'à apprendre (le meilleur, les pièges, les subtilités) ; Claude recommande la meilleure conception et, s'il faut un compromis, le meilleur compromis ; ne pas lui prêter d'intention (« tu cherchais à… »).
+- Lacunes (29 nov. 2026) : Claude note pendant les séances les compétences qu'il ne maîtrise pas, pour cadrer les sujets à renforcer et en tenir compte dans les fiches, les notes et les explications. Suivi dans `pilotage/lacunes.md`.
+- Planning (30 nov. 2026) : quand une séance n'est pas finie, la terminer le jour même sur son temps de marge plutôt que la reporter.
+- Code des katas (2 déc. 2026) : « Je code. Tu encadres. » ; il écrit lui-même le code, Claude cadre, relit et corrige (il peut ponctuellement déléguer l'écriture, comme le 6 déc., après avoir expliqué la logique).
+- Questions de tuteur (5 déc. 2026) : en cas de blocage ou d'oubli, ne pas donner la réponse tout de suite mais poser les bonnes questions et indiquer le chemin ; questions autoportantes, faciles à comprendre, contexte inclus, sans renvoi à des notes qu'il n'a pas sous les yeux.
+- Vérification de compréhension (6 déc. 2026) : après chaque explication, s'assurer qu'il a compris (lui demander si c'est clair, ou un petit exercice) avant d'enchaîner ; quand il pose une question, y répondre avant toute nouvelle question.

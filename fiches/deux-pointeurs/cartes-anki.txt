@@ -1,0 +1,16 @@
+#separator:tab
+#html:false
+#notetype:Basic
+#deck:Algo
+#tags column:3
+Quels signaux dans un énoncé suggèrent deux pointeurs qui convergent ?	Une séquence triée (ou triable) et des paires sous une condition de somme, d'écart ou de comparaison.	deux-pointeurs reconnaissance
+Tableau trié, a[i] + a[j] > cible. Quel pointeur bouge, et pourquoi ?	j-- : a[j] est trop grand avec tous les éléments restants, qui sont tous ≥ a[i].	deux-pointeurs raisonnement
+Tableau trié, a[i] + a[j] < cible. Quel pointeur bouge, et pourquoi ?	i++ : a[i] est trop petit avec tous les éléments restants, qui sont tous ≤ a[j].	deux-pointeurs raisonnement
+Combien de paires une comparaison sur (i, j) tranche-t-elle ?	j − i : toutes les paires de l'extrémité qui sort de la fenêtre.	deux-pointeurs predire
+Pourquoi deux pointeurs qui convergent font-ils au plus n − 1 tours ?	L'écart j − i part de n − 1 et diminue de 1 à chaque tour.	deux-pointeurs raisonnement
+Invariant de boucle d'une recherche de paire par deux pointeurs ?	Si la solution est (a, b), alors i ≤ a < b ≤ j avant chaque tour : elle reste dans la fenêtre.	deux-pointeurs reconnaissance
+Invariant de boucle d'un comptage de paires par deux pointeurs ?	Le compteur contient exactement les paires valides ayant au moins un indice hors de [i, j].	deux-pointeurs reconnaissance
+Les trois vérifications d'un invariant de boucle ?	Initialisation (vrai avant le premier tour), conservation (un tour le préserve), terminaison (à la sortie, il donne le résultat).	deux-pointeurs reconnaissance
+Pourquoi un seul mouvement de pointeur par tour ?	Après chaque mouvement, la somme change : sans nouvelle comparaison, une paire valide peut être sautée.	deux-pointeurs piege
+Recherche par deux pointeurs : pourquoi éviter break puis return des indices courants ?	Sans solution, la méthode renverrait des indices faux sans le signaler. Renvoyer dans la branche trouvée, signaler l'absence après la boucle.	deux-pointeurs piege
+Java : condition de la boucle de deux pointeurs qui convergent sur des paires. while (______)	i < j (une paire demande deux indices distincts).	deux-pointeurs trous

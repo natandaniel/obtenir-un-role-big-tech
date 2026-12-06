@@ -1,0 +1,38 @@
+#separator:tab
+#html:false
+#notetype:Basic
+#deck:Backend
+#tags column:3
+Une valeur lue ailleurs (prix, taux, adresse) peut changer, mais l'historique ne doit pas bouger. Que faire ?	La figer : la recopier dans la ligne du fait au moment où il se produit.	conception-schema reconnaissance
+Un événement oblige à modifier une ligne qui devrait être figée. Que faire ?	Lui donner sa propre table : une ligne par occurrence, avec sa date.	conception-schema reconnaissance
+Avant de modéliser un indicateur (chiffre d'affaires, taux…), que faire ?	Le définir en une phrase, vérifier la définition officielle, le tester sur des cas limites.	conception-schema reconnaissance
+Pourquoi une date métier par événement plutôt qu'une seule updated_at ?	updated_at est écrasée à chaque changement : la date des événements passés est perdue et les périodes closes bougent.	conception-schema raisonnement
+Date métier ou date technique : laquelle change lors d'une migration ?	La date technique (insertion, modification en base). La date métier ne change jamais.	conception-schema raisonnement
+Quand stocker une valeur que l'on peut calculer ?	Seulement si on ne peut pas la recalculer à l'identique (ex. montant facturé). Sinon : deux sources de vérité.	conception-schema raisonnement
+Comment empêcher un agent LLM de lire une colonne sensible ?	Par les droits de la base (rôle limité à des vues), pas par le prompt. Consigne = préférence, droit = garantie.	conception-schema raisonnement
+Symptôme : le total d'une période close change d'un jour à l'autre. Causes probables ?	Date de rattachement écrasée ou mal choisie ; valeur lue dans une table de référence qui a changé.	conception-schema piege
+Symptôme : deux requêtes correctes donnent deux réponses à la même question. Cause ?	La même information est stockée à deux endroits, qui ont divergé.	conception-schema piege
+PostgreSQL : round(2.665::numeric, 2) ? Et round(2.665::double precision, 2) ?	2.67 (égalité arrondie en s'éloignant de zéro). Erreur : round(double precision, integer) n'existe pas.	conception-schema predire
+SQL : une ligne au statut 'done' doit avoir sa date. CHECK (status <> 'done' OR ______)	done_at IS NOT NULL	conception-schema trous
+Java : arrondir 1.005 au centime, 5 et plus monte. new BigDecimal("1.005").setScale(2, RoundingMode.______)	HALF_UP (et un BigDecimal construit depuis une chaîne, jamais depuis un double).	conception-schema trous
+Une valeur d'une ligne figée n'est connue qu'à une étape ultérieure (ex. stock prélevé). Que faire ?	Séparer la demande (figée quand elle est faite) de son exécution (écrite plus tard), chacune dans sa table.	conception-schema reconnaissance
+Une ligne atteint le même parent par deux chemins de clés étrangères. Risque ?	Les deux chemins mènent à deux parents différents : deux réponses. La base doit l'interdire, pas le code.	conception-schema piege
+Question réflexe pour éprouver une table, une colonne ou une règle ?	Dans quel cas est-ce faux ? Puis écrire à la main les lignes de ce cas.	conception-schema raisonnement
+Pour chaque relation entre deux entités, quels trois cas écrire ?	Aucun, un seul, plusieurs.	conception-schema reconnaissance
+Une règle ou un type a deux branches (A, sinon B). Quel cas chercher ?	L'objet qui n'entre dans aucune branche.	conception-schema raisonnement
+Une règle vient d'être proposée à partir d'un exemple. Premier test ?	L'appliquer à cet exemple même, puis à des exemples contrastés.	conception-schema raisonnement
+Quand figer une règle (délai, taux) dans chaque fait, et quand la garder à un seul endroit ?	La figer si un calcul futur dépend de sa valeur passée ; sinon un seul endroit, la règle en vigueur.	conception-schema raisonnement
+Une règle doit s'appliquer pareil dans l'application et chez un agent LLM. Où l'écrire ?	Une fois, dans la base : la valeur dans une table de paramètres, le calcul dans une vue lue par les deux.	conception-schema reconnaissance
+Pourquoi éviter une définition dont la date change selon le type de ligne ?	Chaque requête doit refaire le CASE et un consommateur l'oubliera. Une notion, une date, pour toutes les lignes.	conception-schema piege
+Une colonne de type ne change plus aucun calcul. La garder ?	Seulement si une question ou un consommateur connu ou prévu en a besoin (intégrité, agent, règle) ; sinon la retirer.	conception-schema raisonnement
+Pourquoi une contrainte CHECK ne suffit-elle pas pour une règle entre deux tables ?	Elle ne lit que la ligne en cours. Passer par UNIQUE, EXCLUDE ou FOREIGN KEY, à défaut un trigger.	conception-schema raisonnement
+Une ligne atteint le même parent par deux tables intermédiaires A et B. Comment la base garantit-elle qu'ils concordent ?	Recopier la colonne commune x_id dans la ligne : (a_id, x_id) → a (id, x_id) et (b_id, x_id) → b (id, x_id).	conception-schema reconnaissance
+PostgreSQL refuse FOREIGN KEY (a_id, x_id) REFERENCES a (id, x_id). Que manque-t-il dans a ?	UNIQUE (id, x_id) : une clé étrangère référence une clé primaire ou une contrainte d'unicité, même si id est déjà unique.	conception-schema piege
+Pourquoi verrouiller toujours dans le même ordre empêche-t-il l'interblocage ?	Chaque transaction n'attend qu'une ligne placée après toutes celles qu'elle tient : un cycle exigerait a < b < c < a.	conception-schema raisonnement
+PostgreSQL : un SELECT simple bloque-t-il un UPDATE concurrent de la même ligne ?	Non (MVCC) : lecture et écriture ne se bloquent jamais. Le verrou en lecture se demande avec FOR SHARE.	conception-schema predire
+SELECT … FROM une_vue … FOR UPDATE : quelles lignes sont verrouillées ?	Celles de toutes les tables lues par la vue, y compris une ligne de paramètres partagée par toutes les transactions.	conception-schema piege
+Comment ne verrouiller que la table modifiée, en gardant la règle dans une vue ?	La table seule dans le FROM, la vue en sous-requête du WHERE, et FOR UPDATE OF t.	conception-schema reconnaissance
+FOR UPDATE pose-t-il tous ses verrous d'un coup ?	Non : ligne par ligne, à mesure qu'il les renvoie. D'où l'ORDER BY stable même dans une seule requête.	conception-schema piege
+SKIP LOCKED : quand l'utiliser, quand l'éviter ?	File de tâches où toute ligne libre convient. À éviter si l'ordre de service ou le total disponible compte.	conception-schema raisonnement
+Un objet est reçu en plusieurs fois (même lot, deux livraisons). Comment modéliser ?	Une ligne pour l'objet (identité, attributs constants), une ligne par arrivée (date, quantité) dans une table d'événements.	conception-schema reconnaissance
+Un code est attribué hors du système (numéro de lot, de série). Faut-il aussi un id ?	Oui : id pour les références internes, le code parce que les tiers le citent. UNIQUE sur son périmètre d'attribution.	conception-schema raisonnement

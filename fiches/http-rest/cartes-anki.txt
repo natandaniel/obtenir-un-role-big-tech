@@ -1,0 +1,19 @@
+#separator:tab
+#html:false
+#notetype:Basic
+#deck:Backend
+#tags column:3
+HTTP/1.1 : que contient la ligne d'état d'une réponse ?	La version, le code, la phrase de raison : HTTP/1.1 201 Created. Les programmes lisent le code, jamais la phrase (absente en HTTP/2).	http reconnaissance
+Que contient l'en-tête Host ?	L'hôte, et le port s'il n'est pas celui par défaut : boutique.example, localhost:8080. Jamais le schéma (https://). Obligatoire dans toute requête HTTP/1.1.	http piege
+Création réussie (201) : quel en-tête ne doit pas manquer, et pourquoi ?	Location : l'URI de la ressource créée (/orders/1042, un relatif suffit). Seul moyen normalisé pour le client de savoir où la relire.	http piege
+Réponse 200 à un GET : faut-il un en-tête Location ?	Non : le client connaît déjà l'adresse, il vient de la demander. Location n'a de sens défini que pour 201 (ressource créée) et 3xx (redirection).	http piege
+Content-Length : quelle forme a sa valeur ?	Un nombre décimal d'octets, exact, sans unité. Trop petit : corps coupé ; trop grand : le serveur attend des octets qui ne viennent pas. La bibliothèque cliente le calcule.	http reconnaissance
+Où se place la ligne vide d'un message HTTP ?	Entre les en-têtes et le corps : elle termine les en-têtes, même sans corps (GET). Les en-têtes suivent directement la ligne de départ.	http reconnaissance
+Requête GET : faut-il Content-Type et Content-Length ?	Non : pas de corps, donc pas d'en-têtes de contenu. Accept dit quel format on attend en retour.	http reconnaissance
+Que dit l'en-tête Server d'une réponse ?	Le logiciel qui a produit la réponse (nginx, Apache), pas la machine. On le réduit au minimum pour ne pas annoncer sa version aux attaquants.	http reconnaissance
+Cache-Control dans une réponse : que règle-t-il ?	Combien de temps, et par qui, cette réponse peut être resservie depuis un cache. Pas la durée de vie de la ressource.	http piege
+Réponse HTTP : quel en-tête de date le serveur doit-il envoyer ?	Date, l'heure de production de la réponse, dès qu'il a une horloge (RFC 9110, §6.6.1).	http reconnaissance
+Corps d'une requête de création : que ne doit-il pas contenir ?	Ce que le serveur décide ou déduit : l'identifiant du client (il vient du jeton, sinon on commande au nom d'un autre), les prix, l'état, les dates.	http raisonnement
+Identifiant ou code postal dans un JSON d'API : chaîne ou nombre ?	Chaîne : c'est un code opaque, sans calcul. Le serveur peut changer de format (UUID), et 01000 garde son zéro. Les quantités restent des nombres.	http raisonnement
+Montant dans un JSON d'API : nombre ou chaîne ?	Chaîne décimale ("12.50") : beaucoup de lecteurs JSON lisent un nombre en double et perdent des centimes.	http piege
+La représentation JSON d'une ressource doit-elle recopier la table ?	Non : elle peut présenter un champ calculé (total de la commande) que le schéma interdit de stocker, et garder la même forme à l'aller et au retour (adresse regroupée).	http raisonnement
