@@ -2,6 +2,11 @@
 
 Ce document sert à Claude pour retrouver et mettre à jour les pages de Natan. Natan n'a pas besoin de le lire.
 
+## Copie locale (depuis le 6 déc.)
+- `~/projects/obtenir-un-role-big-tech` sur le Mac (dossier `projects` à connecter, « + → Add folder »), dépôt Git sur `main`, à pousser par Natan sur un dépôt GitHub privé. Même arborescence que `claude/` (sans le préfixe), plus `README.md`, `.gitignore` et `contexte/` (consignes, parcours et décisions, rythme et mission : copie de la mémoire du projet).
+- **À chaque fin de séance :** copier les documents modifiés (copie aplatie dans `/mnt/project/claude_<dossier>_<fichier>`, à jour) vers le dossier avec device_commit_files, mettre `contexte/` à jour si la mémoire a changé, puis commit (`git -c user.name=natandaniel -c user.email=natan.daniel0@gmail.com`, permission de suppression pour les `.lock`). Ne pas pousser.
+- En début de séance, demander si un fichier a été modifié à la main, et le reporter dans le projet.
+
 ## Façon d'écrire pour Natan
 - Documents courts et simples, l'essentiel d'abord. Pas d'historique, pas de renvois croisés, pas de versions.
 - Tableaux seulement quand ils aident (comparer, lire une grille).
