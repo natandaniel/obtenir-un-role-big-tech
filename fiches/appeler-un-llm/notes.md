@@ -141,6 +141,8 @@ Aucun des deux ne garantit que les **valeurs** sont justes : une valeur inventé
 - Un advisor se place entre `ChatClient` et `ChatModel`, dans une chaîne.
 - **À l'aller**, il reçoit une `ChatClientRequest` : le `Prompt` (messages et options) et un **contexte**, une table clé-valeur.
 - **Au retour**, il reçoit une `ChatClientResponse` : une enveloppe de la `ChatResponse` (réponse du modèle, métadonnées, jetons) et le même contexte.
+- Ordre : `getOrder()` le plus petit passe en premier à l'aller et en dernier au retour. Les appels sont imbriqués : un advisor appelle la suite de la chaîne et ne récupère la main qu'une fois la réponse revenue (comme un filtre de servlet).
+- Jetons : `chatClientResponse.chatResponse().getMetadata().getUsage()`. L'advisor lit une réponse déjà reçue : aucune requête de plus (contrairement à deux méthodes terminales sur le même `call()`, N1).
 - Le contexte circule d'un advisor à l'autre et ne part jamais vers le modèle : on y dépose une information à l'aller pour la relire au retour (la mémoire de conversation y trouve l'identifiant de la conversation).
 
 ## Les questions qui ont guidé les séances
