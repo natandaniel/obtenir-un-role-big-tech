@@ -35,7 +35,7 @@ Acquises sur le tas, en mission : je fais ce qu'il faut sur le moment, sans recu
 | Vol cité comme événement de stock : il ne se constate pas, il se découvre à l'inventaire (écart) ; mise au rebut oubliée | Boutique, 6 déc. | Motifs `breakage`, `discarded`, `inventory_gap` dans le schéma |
 
 ## HTTP et REST
-Cadré le 30 nov. : `fiches/http-rest/cadrage.md`. Cartes : `fiches/http-rest/cartes-anki.txt` (créées le 4 déc. ; celles annoncées le 30 nov. n'avaient pas été écrites).
+Cadré le 30 nov. : `fiches/http-rest/cadrage.md`. Notes : `fiches/http-rest/notes.md` (7 déc.). Cartes : `fiches/http-rest/cartes-anki.txt`.
 
 | Lacune observée | Où | Ce qui est prévu |
 |---|---|---|
@@ -46,7 +46,9 @@ Cadré le 30 nov. : `fiches/http-rest/cadrage.md`. Cartes : `fiches/http-rest/ca
 | En-têtes de réponse mal compris : `Server` pris pour le nom de la machine, `Cache-Control` pour la durée de vie de la ressource ; `Date` inconnu, oublié une fois après correction, puis placé seul | Kata, 4 déc. | Cartes Anki ; `Cache-Control` avec RFC 9110 §13 le 21 déc. |
 | Corps d'une création : adresse de livraison oubliée ; `id` ambigu dans une ligne de commande (ligne ou produit ?) | Kata, 4 déc. | Relire le schéma avant le kata ; nommer par ce que l'identifiant désigne (`product_id`) |
 | Représentation lue : état et date d'achat oubliés ; adresse aplatie alors qu'elle était regroupée à l'aller ; montants en nombres | Kata, 4 déc. | Cartes Anki ; réflexe : que veut savoir celui qui relit ? |
-| Sémantique des méthodes : pas vu qu'un `POST` rejoué crée un doublon ni comment l'éviter ; `CREATE` cité comme méthode | Diagnostic, 30 nov. | RFC 9110 §9 le 7 déc. ; clé d'idempotence en kata |
+| Sémantique des méthodes : pas vu qu'un `POST` rejoué crée un doublon ni comment l'éviter ; `CREATE` cité comme méthode | Diagnostic, 30 nov. | Lu le 7 déc. (RFC 9110 §9) : doublon vu ; la clé d'idempotence retrouvée seulement avec un indice |
+| Clé d'idempotence d'abord décrite comme un **compteur de tentatives** ; il faut une valeur unique, identique à chaque envoi | Restitution, 7 déc. | Notes ; cartes ; à mettre en œuvre au kata du 11 déc. (création rejouable) |
+| Tableau des méthodes : **PUT cru cachable**, **PATCH cru idempotent et cachable** | Restitution, 7 déc. | Notes ; cartes ; question d'ouverture du kata du 11 déc. ; `If-Match` le 21 déc. |
 | HTTP présenté comme protocole de transport | Diagnostic, 30 nov. | MDN le 30 nov. |
 | « Sans état » mal formulé : confondu avec l'état du serveur au lieu de l'état de la conversation | Diagnostic, 30 nov. | Fielding §5.1 le 28 déc. |
 | ETag : rôle inconnu (cache et verrouillage optimiste) | Diagnostic, 30 nov. | RFC 9110 §13 le 21 déc. |
@@ -83,6 +85,11 @@ Cadré le 30 nov. : `fiches/http-rest/cadrage.md`. Cartes : `fiches/http-rest/ca
 | Hypothèse exacte d'une propriété : « ce sont des entiers » au lieu de « tous ≥ 1 » pour la croissance du produit | Fenêtre glissante (713), 30 nov. | Toujours citer la contrainte de l'énoncé qui rend la propriété vraie |
 | Généralisation abusive : « premier élément ≥ k, donc aucune solution » | Fenêtre glissante (713), 30 nov. | Chercher un contre-exemple avant d'affirmer |
 
+## Outils
+| Lacune observée | Où | Ce qui est prévu |
+|---|---|---|
+| Anki : interface encore obscure (paquets, paquets filtrés, navigateur de cartes, boutons de réponse) | Séance, 7 déc. | Prise en main guidée dimanche 13 déc., avec la réimportation des cartes réécrites |
+
 ## Infrastructure et front
 | Lacune observée | Où | Ce qui est prévu |
 |---|---|---|
@@ -105,6 +112,7 @@ Cadré le 30 nov. : `fiches/http-rest/cadrage.md`. Cartes : `fiches/http-rest/ca
 - HTTP : bons réflexes d'usage (méthode, 201, `Bearer`) et risque de doublon d'un `POST` rejoué vu seul (30 nov.).
 - HTTP : après une lecture, structure du message juste et formes de la cible (origine, absolue) retenues (30 nov.).
 - HTTP, kata du 4 déc. : `client_id` et prix laissés hors du corps (le client vient du jeton) ; `Accept` mis d'emblée ; phrase de raison ignorée par les programmes ; `GET` de relecture juste du premier coup, à partir de `Location`, sans en-têtes de contenu ; réponse au signalement d'un retour juste sans indice (`POST` justifié, 201, `Location`, `Date`, en-têtes de contenu seulement s'il y a un corps).
+- HTTP, restitution du 7 déc. : « sûre » (le journal n'enfreint rien) et idempotence (l'effet sur le serveur, pas la réponse ; DELETE 204 puis 404) justes du premier coup ; risque d'un GET d'annulation suivi par un robot vu seul ; PUT idempotent et POST non, justifiés juste ; clé d'idempotence placée d'emblée dans un en-tête.
 - Spring AI : chaîne `ChatClient` → `Prompt` → `ChatModel` → `ChatResponse` reconstituée après une seule lecture (1er déc.).
 - Spring AI : prédictions justes avant exécution (schéma en A et en C, `List.class` contre `ParameterizedTypeReference`) ; distingue seul l'envoi d'une contrainte de son application, et en déduit la preuve (1er déc.).
 - Voit seul qu'un champ absent d'une `Map` donne un `null` qui peut éclater plus loin (1er déc.).

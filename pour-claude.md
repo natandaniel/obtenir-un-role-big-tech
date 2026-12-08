@@ -29,15 +29,21 @@ Ce document sert à Claude pour retrouver et mettre à jour les pages de Natan. 
 - Données : même collection ; `kind` = settings | slot | motif | problem | attempt | mock.
 - Identifiants : `settings` ; périodes s1q01…s1q12, s2mai, s2juin, s2juil, s2aout, s3apd, s3agr, s3atr, s3b, s3c, s3d ; motifs m01…m17 ; problèmes p<numéro LeetCode> (88 au départ : 39 S1, 12 S2, 27 S3, 10 en réserve, slot `reserve`).
 - Problème : num, title, diff F/M/D, motif, slot, order, planned ; état dérivé stage, next, n, solo, firstAt, lastAt, last. Tentative : pid, date, minutes, result (seul | indice | solution), err A-D ou vide, note.
+- Au 8 déc. au matin : aucune tentative notée pour p209 (séance du 7 déc. inachevée : invariant, code, tentative, fiche fenêtre glissante).
 
 ## Anki
-- En-tête des fichiers : séparateur tabulation, type Basic, étiquettes en colonne 3. Paquet `Backend` pour la conception de schéma et le backend ; paquet `Algo` pour l'algorithmique (`deux-pointeurs`, `api-java`).
+- **Plus de cartes Anki dans les séances (demandé le 8 déc.)** : Natan les fait de son côté, sur son temps. Ne pas en prévoir en début de séance ni dans le trajet.
+- **Chaque question nomme son domaine et décrit une situation concrète (demandé le 7 déc.)** : « Schéma de base : une commande passée est figée… », jamais « Une ligne figée… ». Lue seule, sans les notes, elle doit se comprendre. Cartes de schéma, Spring AI, HTTP et deux pointeurs réécrites ainsi le 7 déc.
+- En-tête des fichiers : séparateur tabulation, type Basic, étiquettes en colonne 3, **identifiant stable en colonne 4** (`#guid column:4`, préfixes `cs-`, `http-`, `llm-`, `dp-`) : une réimportation met alors à jour la carte sans perdre son historique. Ne jamais renuméroter ; une nouvelle carte prend le numéro suivant.
+- Paquets : `Backend::Schéma` (conception-schema), `Backend::HTTP` (http-rest), `Backend::Spring AI` (appeler-un-llm), `Algo` (deux-pointeurs, api-java).
+- **Réimportation du 7 déc. à faire avec Natan** (dimanche, créneau fiches et cartes) : les anciennes cartes n'ont pas d'identifiant, donc supprimer d'abord les notes du paquet `Backend` et celles de l'étiquette `deux-pointeurs` (historique perdu, cartes de moins de 3 semaines), puis importer les quatre fichiers. Il ne maîtrise pas encore l'interface d'Anki : le guider pas à pas (navigateur, paquets filtrés, boutons de réponse).
 - Après chaque problème : ajouter à `fiches/api-java/cartes-anki.txt` les méthodes qu'il a dû chercher.
 - Cartes `api-java` sur `String` et `Character` : référence = Javadoc Java 25 (https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html et `.../Character.html`, demandé le 4 déc.). Vérifier chaque carte contre la page (bornes, exceptions, copie ou non, pièges documentés) et finir la réponse par « (Javadoc 25, Classe.méthode) ». Cartes alignées le 4 déc.
 
 ## Semaine type
 - Page : https://claude.ai/artifact/SXoUYniLnwWtFeVPHkpdtP — slug cec16bba-92aa-495e-91d2-52cde500123c. Pas de copie locale : modifier avec edit_version (tableau `DAYS` du script, catégories `CATS`, couleurs `--socle` et `--resti`). La page affiche la phase 1 ; les changements de la phase 2 sont dans la description des créneaux.
-- Depuis le 6 déc. : seuls les blocs des catégories `project` sont affichés (les autres restent dans `DAYS`, masqués). Matins de 8 h 15 à 9 h 15 (réunion à 9 h 30). Règle : chaque séance commence par 10 min d'Anki et 5 min de fiche (Anki dans le trajet le mercredi et le jeudi).
+- Depuis le 6 déc. : seuls les blocs des catégories `project` sont affichés (les autres restent dans `DAYS`, masqués). Matins de 8 h 15 à 9 h 15 (réunion à 9 h 30). Depuis le 8 déc. : les séances sont consacrées au sujet prévu, sans Anki ni relecture de fiche en ouverture.
+- **À la revue du 13 déc. :** Natan juge la semaine trop chargée en nouveau contenu ; réorganiser pour laisser du temps de reprise de la semaine à un rythme moins intense.
 - **Contenu prévu par séance** : `PLAN_START` (lundi de la semaine) et `PLAN` (clé `indiceJour|h:mm`, 0 = lundi ; fonction `P(sujet, à la fin, en tête)`). À remplir à chaque revue du dimanche pour la semaine suivante. Rempli le 6 déc. pour la semaine du 7 au 13 déc.
 
 ## Carte des contenus

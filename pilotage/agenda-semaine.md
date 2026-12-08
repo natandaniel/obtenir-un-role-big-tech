@@ -4,7 +4,7 @@ Page : https://claude.ai/artifact/SXoUYniLnwWtFeVPHkpdtP
 
 Matins de 8 h 15 à 9 h 15 les jours à la maison (marge avant la réunion de 9 h 30) ; soirs de 21 h à 22 h 30.
 
-**Début de chaque séance :** 10 minutes de cartes Anki, puis 5 minutes de relecture de la fiche du sujet. Le mercredi et le jeudi, les cartes se font dans le trajet aller.
+**Séances :** consacrées au sujet prévu. Les cartes Anki se font hors des séances, sur ton temps (décidé le 8 décembre).
 
 | Jour | Matin | Soir |
 |---|---|---|
@@ -22,3 +22,5 @@ Matins de 8 h 15 à 9 h 15 les jours à la maison (marge avant la réunion de 9 
 - Jeudi soir : technique de 21 h à 22 h.
 
 **Temps libre** : de 17 h 45 à 19 h après le travail ; de 19 h à 20 h, réserve pour rattraper ; les après-midis du week-end.
+
+**À revoir à la revue du 13 décembre :** la semaine est jugée trop chargée en nouveau contenu ; prévoir du temps pour revoir la semaine à un rythme moins intense.
