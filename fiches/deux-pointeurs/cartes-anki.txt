@@ -1,7 +1,7 @@
 #separator:tab
 #html:false
 #notetype:Basic
-#deck:Algo
+#deck:Algo::DeuxPointeurs
 #tags column:3
 #guid column:4
 Algorithmique : quels signaux dans un énoncé suggèrent deux pointeurs qui convergent ?	Une séquence triée (ou triable) et des paires sous une condition de somme, d'écart ou de comparaison.	deux-pointeurs reconnaissance	dp-001
