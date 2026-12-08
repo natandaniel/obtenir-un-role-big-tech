@@ -1,7 +1,7 @@
 #separator:tab
 #html:false
 #notetype:Basic
-#deck:Algo
+#deck:Algo::ApiJava
 #tags column:3
 Java : longueur d'un tableau, d'une String, d'une List ?	arr.length (champ, sans parenthèses) ; s.length() ; list.size().	api-java string
 Java : que compte exactement s.length() ? Que vaut "😀".length() ?	Le nombre d'unités de code UTF-16 (« code units »), pas de caractères visibles. Un emoji hors du plan de base en occupe 2, donc 2. (Javadoc 25, String.length)	api-java string piege
