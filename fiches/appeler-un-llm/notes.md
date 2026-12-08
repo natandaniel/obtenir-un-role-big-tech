@@ -145,6 +145,21 @@ Aucun des deux ne garantit que les **valeurs** sont justes : une valeur inventé
 - Jetons : `chatClientResponse.chatResponse().getMetadata().getUsage()`. L'advisor lit une réponse déjà reçue : aucune requête de plus (contrairement à deux méthodes terminales sur le même `call()`, N1).
 - Le contexte circule d'un advisor à l'autre et ne part jamais vers le modèle : on y dépose une information à l'aller pour la relire au retour (la mémoire de conversation y trouve l'identifiant de la conversation).
 
+## N25. Les réglages par défaut du client (kata 7, 8 déc.)
+- Ce qui ne change pas d'un appel à l'autre se règle une fois, sur le builder, avant `build()` : `defaultSystem(…)`, `defaultTemplateRenderer(…)`, `defaultOptions(…)`, `defaultAdvisors(…)`. Chaque appel ne porte plus que ce qui lui est propre (l'entrée, la date du jour).
+- Une valeur qui change avec le temps (la date du jour) ne va jamais dans un réglage par défaut : elle serait figée au démarrage du service. Le **texte** du template, lui, peut y aller ; la valeur passe en paramètre à chaque appel.
+- Une valeur fixe (la ville) : paramètre avec valeur par défaut, `defaultSystem(s -> s.text(MODELE).param("ville", "Rennes"))`, plutôt qu'écrite en dur dans le texte, qui reste ainsi réutilisable.
+- **L'appel complète les réglages par défaut, il ne les remplace pas.** `prompt()` part d'une copie des réglages ; `.system(s -> s.param("dateDuJour", …))` sans `text(…)` garde le texte par défaut et ajoute le paramètre. Le template n'est rendu qu'à l'envoi, une fois tout fusionné (constaté dans la requête HTTP).
+- Une option de test oubliée en réglage par défaut (`maxTokens(20)` du kata 6) casserait chaque appel du client.
+
+## N26. Un advisor qui journalise les jetons (kata 7, 8 déc.)
+- `implements CallAdvisor` (appel non streamé ; `StreamAdvisor` pour le flux) : `getName()`, `getOrder()`, `adviseCall(ChatClientRequest, CallAdvisorChain)`.
+- Dans `adviseCall`, la ligne `chain.nextCall(request)` sépare l'avant (la requête) de l'après (la réponse). Puis `return` de la réponse, sinon l'appelant ne reçoit rien.
+- Jetons : `response.chatResponse().getMetadata().getUsage()` (`getPromptTokens()`, `getCompletionTokens()`, `getTotalTokens()`). `chatResponse()` et `getUsage()` peuvent être `null` : un advisor de journalisation teste le `null`, il ne doit jamais faire échouer l'appel qu'il observe.
+- Journal : `getUserMessage().getText()` (le texte seul ; `toString()` donne tout l'objet) ; SLF4J avec marqueurs `{}`, pas de concaténation.
+- **Ce que l'advisor ne voit pas** : la consigne de format JSON de `responseEntity(…)` n'est pas dans le message utilisateur qu'il lit. `responseEntity` la dépose dans le **contexte** de la requête ; le dernier maillon de la chaîne, l'advisor interne qui appelle le `ChatModel` (ordre le plus bas possible, donc toujours dernier), la colle au message juste avant l'envoi.
+- Conséquence : un advisor voit le prompt avant les derniers ajouts de Spring AI. Les jetons, eux, sont exacts : ils viennent de la réponse du fournisseur (448 jetons de prompt, consigne comprise, comme dans la requête HTTP). Pour le texte réellement envoyé : le journal HTTP.
+
 ## Les questions qui ont guidé les séances
 1. De la création du client à l'objet typé : que se passe-t-il à chaque étape, et quand la requête part-elle ?
 2. Deux `content()` sur le même `call()` donnent deux textes différents : qu'en déduire sur le rôle de `call()` ?
@@ -181,6 +196,10 @@ Aucun des deux ne garantit que les **valeurs** sont justes : une valeur inventé
 33. D'où vient une valeur que l'entrée ne contient pas ? Quelle modification prouverait sa source ?
 34. `maxTokens` trop bas : que disent le corps de la réponse et l'exception, et lequel faut-il croire ?
 35. Que reçoit un advisor à l'aller, puis au retour, et qu'est-ce qui circule entre les advisors sans partir vers le modèle ?
+36. Un service tourne des semaines sans redémarrer : quels éléments d'un appel vont dans les réglages par défaut du client, lesquels restent dans chaque appel ?
+37. L'appel passe un paramètre du message système sans son texte : le texte par défaut est-il gardé, remplacé, ou le rendu échoue-t-il ?
+38. Dans `adviseCall`, quelle ligne sépare ce que l'advisor voit avant l'appel de ce qu'il voit après ?
+39. La consigne de format est dans la requête HTTP, mais pas dans le message lu par l'advisor : qui l'ajoute, quand, et d'où la tient-il ?
 
 ## Matière pour un article
 - La documentation dit comment activer la sortie native, pas ce qu'elle coûte : erreurs silencieuses et valeurs inventées si le schéma n'admet pas `null`.
@@ -193,3 +212,4 @@ Aucun des deux ne garantit que les **valeurs** sont justes : une valeur inventé
 - L'exemple qui contamine la réponse : prouvé en changeant une seule valeur.
 - La température par défaut décidée par le serveur (1 pour gemma3 chez Ollama), et la température 0 qui rend stable sans rendre juste.
 - Réponse coupée par `maxTokens` : l'exception parle d'un caractère inattendu, seul `finish_reason` dit la vérité.
+- Un advisor ne voit pas le prompt exact : la consigne de format est ajoutée après lui, par le dernier maillon de la chaîne. Les jetons, eux, sont exacts.
