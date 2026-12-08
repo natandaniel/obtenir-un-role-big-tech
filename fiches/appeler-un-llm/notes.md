@@ -137,6 +137,12 @@ Aucun des deux ne garantit que les **valeurs** sont justes : une valeur inventé
 - Diagnostic : lire la raison de fin (`finish_reason`, dans Spring AI `ChatGenerationMetadata.getFinishReason()`) avant de soupçonner le format. `responseEntity` échoue avant qu'on puisse la lire.
 - Pour lire la réponse malgré l'exception : journaliser aussi le corps de la réponse HTTP (`response.peekBody(n)` dans l'intercepteur OkHttp : une copie, le corps reste intact pour Spring AI).
 
+## N24. Ce que voit un advisor (lecture du 8 déc.)
+- Un advisor se place entre `ChatClient` et `ChatModel`, dans une chaîne.
+- **À l'aller**, il reçoit une `ChatClientRequest` : le `Prompt` (messages et options) et un **contexte**, une table clé-valeur.
+- **Au retour**, il reçoit une `ChatClientResponse` : une enveloppe de la `ChatResponse` (réponse du modèle, métadonnées, jetons) et le même contexte.
+- Le contexte circule d'un advisor à l'autre et ne part jamais vers le modèle : on y dépose une information à l'aller pour la relire au retour (la mémoire de conversation y trouve l'identifiant de la conversation).
+
 ## Les questions qui ont guidé les séances
 1. De la création du client à l'objet typé : que se passe-t-il à chaque étape, et quand la requête part-elle ?
 2. Deux `content()` sur le même `call()` donnent deux textes différents : qu'en déduire sur le rôle de `call()` ?
@@ -172,6 +178,7 @@ Aucun des deux ne garantit que les **valeurs** sont justes : une valeur inventé
 32. À température 0, l'erreur disparaît-elle, ou change-t-elle de nature ?
 33. D'où vient une valeur que l'entrée ne contient pas ? Quelle modification prouverait sa source ?
 34. `maxTokens` trop bas : que disent le corps de la réponse et l'exception, et lequel faut-il croire ?
+35. Que reçoit un advisor à l'aller, puis au retour, et qu'est-ce qui circule entre les advisors sans partir vers le modèle ?
 
 ## Matière pour un article
 - La documentation dit comment activer la sortie native, pas ce qu'elle coûte : erreurs silencieuses et valeurs inventées si le schéma n'admet pas `null`.
