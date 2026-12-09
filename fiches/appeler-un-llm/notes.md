@@ -160,6 +160,21 @@ Aucun des deux ne garantit que les **valeurs** sont justes : une valeur inventé
 - **Ce que l'advisor ne voit pas** : la consigne de format JSON de `responseEntity(…)` n'est pas dans le message utilisateur qu'il lit. `responseEntity` la dépose dans le **contexte** de la requête ; le dernier maillon de la chaîne, l'advisor interne qui appelle le `ChatModel` (ordre le plus bas possible, donc toujours dernier), la colle au message juste avant l'envoi.
 - Conséquence : un advisor voit le prompt avant les derniers ajouts de Spring AI. Les jetons, eux, sont exacts : ils viennent de la réponse du fournisseur (448 jetons de prompt, consigne comprise, comme dans la requête HTTP). Pour le texte réellement envoyé : le journal HTTP.
 
+## N27. L'ordre des advisors (fin du kata 7 et kata 8, 9 déc.)
+- `getOrder()` seul décide de l'ordre : du plus petit au plus grand à l'aller, en sens inverse au retour (une pile). L'ordre d'écriture dans `defaultAdvisors(a, b)` ne compte pas.
+- `Ordered.HIGHEST_PRECEDENCE` : passe le premier à l'aller, le dernier au retour. `Ordered.LOWEST_PRECEDENCE` : l'inverse.
+- Aucun advisor, même placé juste avant le dernier maillon (`LOWEST_PRECEDENCE - 1`), ne voit la consigne de format : le dernier maillon l'ajoute au moment même d'appeler le modèle (vérifié le 9 déc.).
+- Un advisor voit la requête telle que l'ont laissée les advisors d'ordre plus petit. L'advisor de mémoire a un ordre plus petit que `0` : un advisor d'ordre `0` voit déjà l'historique. Pour ne voir que le message du tour : `Ordered.HIGHEST_PRECEDENCE`.
+
+## N28. La mémoire de conversation (kata 8, 9 déc.)
+- Le modèle est sans état : chaque requête HTTP est traitée seule. Pour un suivi, l'application renvoie tout le fil, dans l'ordre : `system`, puis `user`, `assistant`, `user`…
+- Trois rôles : `system` (les consignes du développeur), `user` (ce qu'écrit l'utilisateur), `assistant` (ce qu'a répondu le modèle, renvoyé avec ce rôle).
+- Spring AI : un `ChatMemory` stocke les messages par conversation ; `MessageChatMemoryAdvisor` ajoute l'historique au prompt avant l'appel et enregistre la question et la réponse après. Spring Boot fournit un `ChatMemory` par défaut : en mémoire, fenêtre des 20 derniers messages.
+- `MessageChatMemoryAdvisor.builder(chatMemory).build()` dans les réglages par défaut ; à chaque appel, `.advisors(a -> a.param(ChatMemory.CONVERSATION_ID, id))`. Sans identifiant : `IllegalArgumentException`, il n'y a pas d'identifiant par défaut. Un identifiant est un texte, mis en constante.
+- Le coût : tout le fil est repayé à chaque tour (1 082 jetons de prompt au deuxième tour, à cause d'une longue première réponse).
+- Déduction à vérifier : la consigne de format de `responseEntity` ne s'accumule pas dans l'historique (l'advisor de mémoire passe avant le dernier maillon), mais une réponse JSON du modèle y reste telle quelle.
+- En 2.1, `MessageChatMemoryAdvisor` et `ChatMemory` sont dépréciés au profit des advisors de session ; le principe reste le même.
+
 ## Les questions qui ont guidé les séances
 1. De la création du client à l'objet typé : que se passe-t-il à chaque étape, et quand la requête part-elle ?
 2. Deux `content()` sur le même `call()` donnent deux textes différents : qu'en déduire sur le rôle de `call()` ?
@@ -200,6 +215,10 @@ Aucun des deux ne garantit que les **valeurs** sont justes : une valeur inventé
 37. L'appel passe un paramètre du message système sans son texte : le texte par défaut est-il gardé, remplacé, ou le rendu échoue-t-il ?
 38. Dans `adviseCall`, quelle ligne sépare ce que l'advisor voit avant l'appel de ce qu'il voit après ?
 39. La consigne de format est dans la requête HTTP, mais pas dans le message lu par l'advisor : qui l'ajoute, quand, et d'où la tient-il ?
+40. Un advisor placé juste avant le dernier maillon voit-il la consigne de format ? Pourquoi ?
+41. Le modèle se souvient-il d'un appel à l'autre ? Que doit contenir la requête d'un deuxième tour, dans quel ordre, avec quels rôles ?
+42. Deux advisors : qui décide de leur ordre, l'ordre d'écriture ou `getOrder()` ? Que voit chacun ?
+43. Quel ordre donner à un advisor pour qu'il ne voie que le message du tour, sans l'historique ?
 
 ## Matière pour un article
 - La documentation dit comment activer la sortie native, pas ce qu'elle coûte : erreurs silencieuses et valeurs inventées si le schéma n'admet pas `null`.
@@ -213,3 +232,4 @@ Aucun des deux ne garantit que les **valeurs** sont justes : une valeur inventé
 - La température par défaut décidée par le serveur (1 pour gemma3 chez Ollama), et la température 0 qui rend stable sans rendre juste.
 - Réponse coupée par `maxTokens` : l'exception parle d'un caractère inattendu, seul `finish_reason` dit la vérité.
 - Un advisor ne voit pas le prompt exact : la consigne de format est ajoutée après lui, par le dernier maillon de la chaîne. Les jetons, eux, sont exacts.
+- La mémoire de conversation montrée par la requête HTTP : le modèle relit tout le fil à chaque tour, et on le repaie à chaque tour ; un advisor de journalisation qui voit ou non l'historique selon son ordre.
