@@ -21,7 +21,7 @@ Ce document sert à Claude pour retrouver et mettre à jour les pages de Natan. 
 - Page : https://claude.ai/artifact/AYkczkhowRJFPGTMurQjGJ — slug 4d512fdd-4220-422c-bf2b-0b62bd9b4287 ; base déclarée (db + user).
 - Données : collection `data/users/u_vneLTuFJie581HXNZLOvHw`, un document par élément, champ `kind` = settings | track | milestone | task | metric | log | link.
 - Pistes : plateforme, backend-ia, socle, entretiens, candidature. Indicateurs : m-clients (réutilisé pour « contenus publiés »), m-ateliers, m-lettre, m-sujets-ia, m-sujets-socle, m-problemes.
-- Au 6 déc. : t-10 (agent analyste, étape 1) et t-14 (LinkedIn) faites ; t-24 (schéma de la boutique), t-03 et t-19 dues le 13 déc. ; t-13 (algo, 20 déc.) à recaler.
+- Au 10 déc. : t-10, t-14 et t-19 (contrat) faites ; t-24 (schéma de la boutique) et t-03 dues le 13 déc. ; t-09 (site de la V1) en cours ; t-13 (algo, 20 déc.) à recaler.
 - Lire avec db_query ; écrire avec db_write (ifVersion requis sur un document existant).
 
 ## Cockpit d'algorithmique
@@ -73,4 +73,7 @@ Ce document sert à Claude pour retrouver et mettre à jour les pages de Natan. 
 - `~/code/online-course-platform-project`. `CADRAGE.md` et `CLAUDE.md` non suivis par git ; décisions du 18 au 20 nov. reportées le 20 nov.
 - Règles de `CLAUDE.md` : technique limitée aux pages de la V1 et à leur génération statique ; interface gelée ; l'IA n'écrit ni leçon, ni cours, ni article, ni atelier ; pas de travail de V1.1 ou de V2 sans demande ; pas de solution écrite à la place de Natan ; pas de déploiement public avant la première publication.
 - Branche `essai/catalogue` : ne pas fusionner, ne rien supprimer.
+- **Site de la V1 (depuis le 10 déc.)** : dépôt `ocp-site/` (Astro 7.5, sortie statique, `fr` et `en` préfixés, racine → `/fr/`, articles en Markdown validé, `translationKey` relie les traductions ; adresse provisoire `example.org`). Tâches pour Claude Code dans `planning/v1/tache-NN-<objet>.md` : 01 squelette (fusionnée le 10 déc., en avance rapide, sans relecture), 02 cours et étapes (`v1/cours`, une page par étape, étapes reliées par leur numéro ; lancée le 10 déc.). Restent : à propos, lettre (prestataire à choisir), mentions légales (Natan écrit le texte), hébergement et domaine.
+- **Façon de travailler sur la plateforme (demandé le 10 déc.)** : Natan ne cherche pas à maîtriser Astro ni le frontend, seulement le backend. Claude décide de la technique du site (meilleure recommandation, sans questions de tuteur sur le code), écrit la tâche, Natan la lance dans Claude Code depuis la racine du dépôt ; vérification dans le navigateur à partir d'un compte rendu orienté adresses à ouvrir ; fusion `--no-ff` après son accord.
+- **Contrat de mission relu le 10 déc.** (`plateforme/contrat-mission.md`) : publication possible sous son nom, hors temps et matériel de mission, sans rien tirer de la mission, sans rien dire du contrat.
 - Référentiel : `ocp-curriculum/platform/referentiel-sujets.yml` (369 sujets).
