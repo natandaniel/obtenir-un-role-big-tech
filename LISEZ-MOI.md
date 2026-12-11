@@ -5,7 +5,7 @@
 - `pilotage/agenda-semaine.md` — ma semaine type.
 - `pilotage/cockpit.md` — le cockpit carrière : jalons et indicateurs.
 - `pilotage/cockpit-algo.md` — le cockpit d'algorithmique et la règle de reprise.
-- `pilotage/lacunes.md` — ce que je ne maîtrise pas encore, et ce qui est prévu pour y remédier.
+- `pilotage/lacunes/` — ce que je ne maîtrise pas encore, et ce qui est prévu pour y remédier : un fichier par thème (algorithmique, bases de données, HTTP et REST, LLM et Spring AI, Java et Spring, métier et comptabilité, outils, infrastructure et front, mesure et preuve).
 
 ## Mon profil
 - `profil/linkedin.md` — les brouillons du profil LinkedIn : la mission Agregio, le résumé, le titre, ce qui reste à faire.

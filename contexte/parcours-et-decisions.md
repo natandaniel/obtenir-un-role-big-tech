@@ -24,7 +24,7 @@ Copie, au 6 décembre 2026, de ce que Claude garde en mémoire sur le projet, re
 - Dépôt `~/code/online-course-platform-project`. Objectif d'origine : un revenu complémentaire, à défaut une vitrine pour les entretiens ; le retour économique est jugé compromis, sa valeur = vitrine et parcours d'apprentissage personnel.
 - Langues : anglais et français dès la V1 ; V1 en lecture seule, pratique exécutable en V2.
 - Contenus : l'IA ne rédige ni leçon, ni cours, ni article, ni atelier ; elle guide, sert de tuteur, puis relit et critique. On n'écrit sur un sujet qu'une fois acquis, en cas pratique complémentaire des docs officielles.
-- Acquisition : contenu gratuit et référencement ; pas de posts LinkedIn dans le plan.
+- Acquisition : contenu gratuit et référencement. 10 déc. : cadrage maintenu (V1, puis V2, puis canaux d'acquisition et de diffusion) ; prêt à publier et à s'exposer pour construire une audience (liste d'annonces acceptée, pas de format « apprendre en public ») ; posts LinkedIn envisagés, non décidés ; veille mensuelle sur les cours en ligne.
 - Constat (24 nov.) : la doc officielle seule rend certains concepts difficiles ; valeur d'articles qui vulgarisent sans caricaturer et ajoutent ce que la doc n'a pas (schémas, exemples, animations).
 
 ## Méthode d'apprentissage
@@ -32,6 +32,7 @@ Copie, au 6 décembre 2026, de ce que Claude garde en mémoire sur le projet, re
 - Refuse les exercices qui font réciter les exemples d'une leçon : vise la compréhension des concepts.
 - Fils rouges IA sur la boutique : agent analyste (SQL) d'abord, puis agent de service client, puis agent d'astreinte.
 - Algorithmique : cours LeetCode « Interview Crash Course » et le Cormen (Dunod, 3e édition) ; 2 h par semaine ; lit lentement pour comprendre.
+- 11 déc. : nouveaux motifs et reprises de problèmes en pause ; les séances d'algorithmique passent aux preuves de correction (cadre du Cormen 2.1, problèmes déjà vus). Programme jugé trop rapide, trop de changements de sujet, rien relu (notes, fiches, cartes) : recadrage à la revue du 13 déc., pour ancrer les acquis par un retour intense et régulier qui comble les lacunes.
 
 ## Profil et réseau
 - LinkedIn (FR et EN) et Malt réécrits et publiés le 3 déc. 2026 ; prochaines séances profil pour l'optimiser.
