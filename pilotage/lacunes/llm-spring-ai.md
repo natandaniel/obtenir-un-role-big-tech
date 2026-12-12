@@ -19,10 +19,10 @@ Ce que les séances montrent que je ne maîtrise pas encore, et ce qui est prév
 | Cru que la sortie native corrigerait les décisions fausses, en invoquant l'ordre des champs (déjà le bon) ; forme et fond non distingués | Agent analyste, 12 déc. | Note N29, cartes llm-042 et 043 ; réflexe : que connaît le garde-fou ? |
 | Consigne de format ajoutée par Spring AI au message `user` non reconnue, alors qu'elle avait été vue dans le journal HTTP du kata 5 | Agent analyste, 12 déc. | Expliqué sur la requête du kata 5 ; notes N2 et N18 |
 | Prédictions sur les cas fragiles : « je ne sais pas » à plusieurs reprises, puis « tout peut changer », qui ne peut pas se révéler faux | Agent analyste, 12 déc. | En séance : découper (d'abord le mécanisme, puis les cas) ; une prédiction nomme des cas et sa raison. Note N30 |
-| Épreuve à blanc : prompt système sans aucune consigne métier (catégories, critères de gravité, règles du numéro et du remboursement) ; le modèle ne voit que le schéma | Épreuve, 12 déc. | Réflexe : chaque règle de l'énoncé va dans le prompt ; reprise de l'épreuve |
+| Épreuve à blanc : règles métier de l'énoncé (critères de gravité, numéro seulement s'il est cité, remboursement seulement s'il est demandé) non transmises au modèle ; l'énoncé ne l'exigeait pas explicitement | Épreuve, 12 déc. | Réflexe : le modèle ne suit que les règles qu'il reçoit ; reprise de l'épreuve |
 | Contrôle du numéro de commande écrit comme une assertion de test (comparé à la valeur attendue), pas comme un garde-fou du service, qui ne connaît que l'entrée et la sortie | Épreuve, 12 déc. | Reprise de l'épreuve ; note N11 |
 | Oui ou non typé en `String` : le schéma ne contraint plus la valeur | Épreuve, 12 déc. | `boolean` |
-| Flux : `subscribe(…)` puis `blockLast()` sur le même `Flux` = deux abonnements, donc deux requêtes HTTP payées (et l'historique enregistré deux fois) | Épreuve, 12 déc. | Note N6 ; un seul abonnement |
+| Flux : API de `Flux` non maîtrisée, jamais pratiquée en kata (lecture seule le 24 nov.) ; `subscribe(…)` puis `blockLast()` sur le même `Flux` = deux abonnements, donc deux requêtes HTTP payées | Épreuve, 12 déc. | Kata de flux avant la reprise de l'épreuve ; note N6 |
 | Mémoire en réglage par défaut sans identifiant de conversation sur les appels synchrones ; question de suivi non faite | Épreuve, 12 déc. | Note N28 ; reprise de l'épreuve |
 | Valeur fixe (nom de la boutique) passée à chaque appel au lieu d'un paramètre par défaut ; advisor sans test du `null` | Épreuve, 12 déc. | Notes N25 et N26 |
 
