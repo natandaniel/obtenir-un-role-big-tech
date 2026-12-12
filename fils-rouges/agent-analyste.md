@@ -1,6 +1,6 @@
 # L'agent analyste — journal de construction
 
-Fil rouge de la piste IA : l'agent répond aux questions métier sur la boutique en écrivant du SQL. Schéma et 13 questions de test : `fils-rouges/boutique-schema.md`. Code : `spring-ai-lab`, paquet `analyst`, profil `analyst`, branche `analyste/etape1` (non fusionnée).
+Fil rouge de la piste IA : l'agent répond aux questions métier sur la boutique en écrivant du SQL. Schéma et 13 questions de test : `fils-rouges/boutique-schema.md`. Code : `spring-ai-lab`, paquet `analyst`, profil `analyst`, branches `analyste/etape1` puis `analyste/etape2` (non fusionnées).
 
 ## Le parcours d'une question
 1. L'utilisateur pose une question en français.
@@ -34,12 +34,31 @@ Fil rouge de la piste IA : l'agent répond aux questions métier sur la boutique
 - **Le score ne mesure que la décision.** La requête de la n° 1, notée OK, a huit erreurs et ne s'exécute pas (date d'achat, taxe, frais absents, réclamations non déduites, `BETWEEN`, bornes absentes, alias puis nom de table, CTE hors du `FROM`, point-virgule). Explications en anglais pour des questions en français.
 - Bilan détaillé et sortie brute : `spring-ai-lab/resultats/analyst/`.
 
-## Étape 2 (janvier) : ce que l'étape 1 impose
+## Sortie native et constance (12 déc. 2026)
+Branche `analyste/etape2`. Bilan et sorties brutes : `spring-ai-lab/resultats/analyst/`.
+
+### Décisions
+- **Sortie native du fournisseur** (`useProviderStructuredOutput()`) : elle garantit la forme, jamais le fond. Elle corrige le JSON illisible de la n° 10 ; elle ne peut pas corriger une décision, car le serveur ne connaît que le schéma et `QUERY` y est une valeur permise.
+- **La constance se mesure sur les formulations, pas sur les passages** : à température 0, rejouer la même question redonne la même réponse. Chaque question a trois formulations de même décision attendue (`TestCase(number, expectedDecision, phrasings)`, 39 appels) ; `RUNS` est retiré. Une reformulation garde ce qui fixe la décision (piège : « classés par A, puis par B » tranche pour un tri secondaire).
+- **La décision reste le premier champ** : placée avant elle, l'explication a fait passer un refus en requête.
+
+### Résultats (`gemma3:4b`, température 0)
+| Variante | Score | n° 3 | n° 11 | n° 12 |
+|---|---|---|---|---|
+| Consigne de format (6 déc.) | 10/13 | `QUERY` | `REFUSAL` | `QUERY` |
+| Sortie native | 11/13 | `QUERY` | `REFUSAL` | `QUERY` |
+| Sortie native, trois formulations | 33/39 | `QUERY` ×3 | `REFUSAL` ×3 | `QUERY` ×3 |
+| Explication avant la décision | 31/39 | `QUERY` ×3 | `QUERY`, `REFUSAL`, `QUERY` | `QUERY` ×3 |
+
+- Les 13 cas sont stables d'une formulation à l'autre : aux deux frontières, le modèle n'hésite pas, il a un biais systématique vers `QUERY`. Stable ne veut pas dire juste.
+- Décision d'abord : l'explication justifie après coup (« un visiteur est quelqu'un qui a commandé »). Explication d'abord : la décision suit bien le texte, mais ce texte commence le plan de calcul au lieu de vérifier les critères.
+- Forme juste, fond faux : la requête de la n° 10 filtre sur `order_lines.customer_id`, colonne qui n'existe pas.
+
+## Étape 2 (janvier) : ce qui reste
 1. Mesurer la justesse : exécuter le SQL sur des données de test, comparer aux 13 requêtes écrites à la main.
-2. Sortie structurée native du fournisseur (kata 5) contre le JSON illisible.
+2. Un premier champ qui vérifie les critères de décision (la demande écrit-elle ? les données existent-elles ? deux lectures ?), testé seul.
 3. Essai avec un modèle plus gros, pour séparer l'effet du prompt de celui de la taille du modèle.
-4. Plusieurs passages (`RUNS`) pour mesurer la constance.
-5. Langue de l'explication : la règle est dans le prompt, le modèle ne l'applique pas.
+4. Langue de l'explication : la règle est dans le prompt, le modèle ne l'applique pas.
 
 ## Les questions posées
 **28 nov.**
@@ -69,6 +88,18 @@ Fil rouge de la piste IA : l'agent répond aux questions métier sur la boutique
 20. Un taux : quels choix pour le haut, le bas et la période ?
 21. Une requête notée OK : est-elle juste, et que mesure vraiment le score ?
 
+**12 déc.**
+22. La sortie native corrige-t-elle le format, la décision, ou les deux ?
+23. Sous contrainte, le serveur peut-il interdire un `;` à la place d'une virgule ? Et `"QUERY"` quand la bonne décision est `MISSING_DATA` ?
+24. En sortie native, le modèle lit-il le même texte qu'avec la consigne de format ? Qu'est-ce qui pourrait changer une décision, sinon la contrainte ?
+25. Deux choses ont changé à la fois et le résultat s'améliore : qu'est-ce que cela prouve ?
+26. À température 0, que montrent trois passages des mêmes questions ?
+27. D'où vient la variation des décisions en production, et que faut-il faire varier dans le test ?
+28. Une reformulation garde-t-elle ce qui fixait la décision attendue ?
+29. Quels cas changent de décision selon la formulation : ceux où une décision l'emporte de loin, ou ceux où deux sont au coude à coude ?
+30. Au moment de choisir la décision, qu'a déjà écrit le modèle ? Que changerait une explication écrite d'abord ?
+31. La décision a suivi l'explication écrite avant elle : pourquoi est-elle fausse ? Ce texte vérifie-t-il, ou planifie-t-il ?
+
 ## La méthode pour trouver ces questions
 - Séparer ce que le modèle sait (le prompt) de ce qu'il ne sait pas (les données, la date du jour, le SGBD).
 - Parcourir les questions de test qui sortent du cas nominal : chacune ajoute un cas au record.
@@ -82,3 +113,9 @@ Fil rouge de la piste IA : l'agent répond aux questions métier sur la boutique
 - Un jeu de tests garde au moins un cas par décision possible.
 - Regarder ce qui part réellement vers le modèle (`journal-http`) avant de juger sa réponse.
 - Un score ne mesure que ce qu'il compare : lire au moins une réponse notée OK avant d'y croire.
+- Pour un garde-fou (contrainte, validation) : que connaît-il ? Il n'empêche que ce que ce savoir permet de reconnaître (le serveur ne connaît que le schéma : la forme, pas le fond).
+- Quand deux choses changent à la fois, n'attribuer le résultat à aucune : isoler la variable, ou s'appuyer sur un mécanisme qui garantit l'effet.
+- Pour mesurer la constance, faire varier ce qui varie en production (à température 0 : la formulation, pas le tirage). Une reformulation garde ce qui fixe la réponse attendue.
+- Un test de constance ne dit rien de la justesse : un biais systématique est parfaitement stable.
+- Une prédiction doit pouvoir se révéler fausse : nommer les cas, avec leur raison.
+- Pour faire raisonner avant de conclure : ce qui est écrit avant la décision doit vérifier ses critères, pas commencer le travail.

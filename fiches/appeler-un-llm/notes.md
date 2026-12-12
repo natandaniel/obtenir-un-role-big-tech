@@ -175,6 +175,25 @@ Aucun des deux ne garantit que les **valeurs** sont justes : une valeur inventé
 - Déduction à vérifier : la consigne de format de `responseEntity` ne s'accumule pas dans l'historique (l'advisor de mémoire passe avant le dernier maillon), mais une réponse JSON du modèle y reste telle quelle.
 - En 2.1, `MessageChatMemoryAdvisor` et `ChatMemory` sont dépréciés au profit des advisors de session ; le principe reste le même.
 
+## N29. Ce que la sortie native garantit (agent analyste, 12 déc.)
+- Le serveur ne connaît que le schéma. À chaque pas, il interdit tout jeton qui rendrait la réponse non conforme : syntaxe JSON (un `;` à la place d'une virgule), clé inconnue, valeur hors `enum`.
+- Il ne choisit jamais entre deux valeurs permises : une décision fausse mais présente dans l'`enum` passe. **La forme est garantie, jamais le fond.**
+- Exception pour la forme : une réponse coupée par la limite de jetons (`finish_reason: "length"`) reste un JSON inachevé.
+- En passant à la sortie native, le texte lu change aussi : la consigne de format quitte le message `user`. Une décision qui change viendrait de ce texte, pas de la contrainte. Deux variables à la fois : n'attribuer l'effet à aucune sans l'isoler.
+
+## N30. Mesurer la constance à température 0
+- À température 0, la même entrée redonne (presque) la même sortie : plusieurs passages ne mesurent rien.
+- En production, la variation vient de la **formulation**. Le test donne plusieurs formulations de chaque question, avec la même réponse attendue, et regarde si la décision tient.
+- Une reformulation garde ce qui fixe la réponse attendue. Piège : « classés par A, puis par B » est la tournure d'un tri secondaire ; elle tranche une ambiguïté sans qu'on le voie.
+- Une décision bascule quand deux valeurs sont au coude à coude (55/45 : un petit déplacement suffit), pas quand l'une l'emporte de loin (95/5).
+- **Stable ne veut pas dire juste** : un biais systématique est parfaitement constant (agent analyste : `QUERY` trois fois sur trois aux deux cas frontières).
+
+## N31. Raisonner avant de conclure : l'ordre des champs
+- Chaque jeton écrit fait partie du texte relu pour choisir le suivant. Un champ écrit avant la décision l'influence ; un champ écrit après la justifie.
+- Décision d'abord : l'explication rationalise le choix déjà fait (« un visiteur est quelqu'un qui a commandé »).
+- Explication d'abord : la décision suit bien le texte, mais n'est juste que si ce texte **vérifie les critères** de décision. Une explication qui commence le plan de calcul mène à `QUERY` : une demande de suppression est devenue une requête (31/39 contre 33/39).
+- Pour forcer l'ordre : `@JsonPropertyOrder` (N12), vérifié dans `response_format`.
+
 ## Les questions qui ont guidé les séances
 1. De la création du client à l'objet typé : que se passe-t-il à chaque étape, et quand la requête part-elle ?
 2. Deux `content()` sur le même `call()` donnent deux textes différents : qu'en déduire sur le rôle de `call()` ?
@@ -219,6 +238,11 @@ Aucun des deux ne garantit que les **valeurs** sont justes : une valeur inventé
 41. Le modèle se souvient-il d'un appel à l'autre ? Que doit contenir la requête d'un deuxième tour, dans quel ordre, avec quels rôles ?
 42. Deux advisors : qui décide de leur ordre, l'ordre d'écriture ou `getOrder()` ? Que voit chacun ?
 43. Quel ordre donner à un advisor pour qu'il ne voie que le message du tour, sans l'historique ?
+44. La sortie native peut-elle corriger une décision fausse ? Que connaît le serveur ?
+45. Deux choses changent à la fois et le résultat s'améliore : qu'est-ce que cela prouve ?
+46. À température 0, que mesurent plusieurs passages ? D'où vient la variation en production ?
+47. Quels cas changent de décision d'une formulation à l'autre ?
+48. Un champ écrit avant la décision l'influence-t-il ou la justifie-t-il ? À quelle condition aide-t-il ?
 
 ## Matière pour un article
 - La documentation dit comment activer la sortie native, pas ce qu'elle coûte : erreurs silencieuses et valeurs inventées si le schéma n'admet pas `null`.
@@ -233,3 +257,6 @@ Aucun des deux ne garantit que les **valeurs** sont justes : une valeur inventé
 - Réponse coupée par `maxTokens` : l'exception parle d'un caractère inattendu, seul `finish_reason` dit la vérité.
 - Un advisor ne voit pas le prompt exact : la consigne de format est ajoutée après lui, par le dernier maillon de la chaîne. Les jetons, eux, sont exacts.
 - La mémoire de conversation montrée par la requête HTTP : le modèle relit tout le fil à chaque tour, et on le repaie à chaque tour ; un advisor de journalisation qui voit ou non l'historique selon son ordre.
+- Tester la constance d'un agent à température 0 : varier la formulation, pas le tirage ; et stable ne veut pas dire juste (biais systématique aux cas frontières).
+- La sortie native corrige le format, jamais une décision : le serveur ne connaît que le schéma.
+- Faire raisonner le modèle avant la décision n'aide que si ce raisonnement vérifie les critères : sinon, il planifie le travail et la décision suit (un refus devenu requête).
