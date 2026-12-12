@@ -20,6 +20,7 @@ Une lecture ne trouve pas tout. Les comportements surprenants (le validateur qui
 **1. Zéro exception n'est pas zéro erreur** — Trou
 - La doc : la sortie native rend toute réponse invalide impossible à émettre. Rien sur les valeurs inventées pour remplir le schéma, ni sur la dégradation des réponses ; l'économie de jetons est affirmée sans mesure.
 - Matière en main : A, B et C mesurés sur 10 annonces ; C sans exception mais avec des dates absurdes, environ 125 jetons contre 515 pour A. À refaire sur un second modèle.
+- Matière du 12 déc. (agent analyste) : la sortie native corrige un JSON illisible, jamais une décision fausse ; le serveur ne connaît que le schéma.
 
 **2. Champs facultatifs : quand le schéma oblige à inventer** — Trou
 - La doc : ni la page Structured Output ni Output Converters ne traitent des champs facultatifs ou nullables ; le générateur de schéma n'y est même pas nommé.
@@ -60,6 +61,14 @@ Une lecture ne trouve pas tout. Les comportements surprenants (le validateur qui
 **11. Les advisors comme une pile** — À éclairer
 - La doc explique bien l'ordre, mais avec des images fixes. Elle ne dit rien sur le test d'un advisor ni sur le coût des advisors qui allongent le prompt.
 - Illustration : la requête qui descend la pile, la réponse qui remonte. À faire : un advisor qui journalise le coût, avec ses tests.
+
+**34. Tester la constance d'un agent à température 0** — Trou probable (à vérifier dans la doc d'évaluation)
+- À température 0, rejouer la même question ne mesure rien : la variation vient de la formulation. Et une réponse stable n'est pas forcément juste.
+- Matière en main : agent analyste, 13 questions en trois formulations (39 appels), 13 cas stables, deux biais systématiques vers `QUERY` (12 déc.).
+
+**35. Raisonner avant de conclure : l'ordre des champs d'une sortie structurée** — Trou probable
+- La décision suit le texte écrit avant elle ; une explication placée avant n'aide que si elle vérifie les critères de décision.
+- Matière en main : 33/39 avec la décision d'abord, 31/39 avec l'explication d'abord, et une demande de suppression devenue requête (12 déc.).
 
 ## Outils et MCP (janvier)
 
@@ -136,6 +145,13 @@ Une lecture ne trouve pas tout. Les comportements surprenants (le validateur qui
 
 **33. Les techniques de prompt, mesurées** — Trou
 - Le guide ne montre aucune sortie de modèle et ne compare aucune technique avant et après.
+
+## Référence : le cours officiel de Spring Academy
+Relevé le 12 décembre 2026 : [Spring AI Introduction](https://spring.academy/courses/spring-ai-intro), par Timo Salm (Broadcom). Gratuit, avec une inscription par adresse professionnelle ou scolaire. Niveau débutant, 26 leçons, environ 8 h.
+- **Format** : à chaque section, un article puis un lab ; un seul fil rouge, un assistant de support construit pas à pas, avec le code final téléchargeable.
+- **Plan** : fondamentaux (`ChatModel`, `ChatClient`, advisors et mémoire) ; RAG et appel d'outils ; tests (évaluateurs `RelevancyEvaluator`, `FactCheckingEvaluator`) et observabilité (Micrometer, jetons, coût) ; MCP (client, serveur avec `@McpTool`, sécurisé par OAuth 2.0) ; agents (motifs de workflow, recherche d'outils, A2A).
+- **Ce qu'on en tire** : le format « article puis atelier sur un fil rouge unique » est celui de tes ateliers. L'introduction en largeur est couverte gratuitement par l'éditeur, et par de nombreux cours Udemy ; ta place est dans la profondeur mesurée (ce que révèlent les tests, les pannes, les coûts).
+- Avant d'écrire les pistes 27, 30 (tests) et 31 (observabilité), lire ce que ses leçons couvrent déjà.
 
 ## Pages lues
 - Bases : [Concepts](https://docs.spring.io/spring-ai/reference/concepts.html), [Chat Client](https://docs.spring.io/spring-ai/reference/api/chatclient.html), [Advisors](https://docs.spring.io/spring-ai/reference/api/advisors.html), [Recursive Advisors](https://docs.spring.io/spring-ai/reference/api/advisors-recursive.html), [Prompts](https://docs.spring.io/spring-ai/reference/api/prompt.html), [Chat Response Metadata](https://docs.spring.io/spring-ai/reference/api/usage-handling.html), [Chat Model](https://docs.spring.io/spring-ai/reference/api/chatmodel.html), [Comparatif](https://docs.spring.io/spring-ai/reference/api/chat/comparison.html), [Ollama](https://docs.spring.io/spring-ai/reference/api/chat/ollama-chat.html)
