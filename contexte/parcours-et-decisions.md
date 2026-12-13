@@ -1,6 +1,6 @@
 # Parcours, cap et décisions
 
-Copie, au 6 décembre 2026, de ce que Claude garde en mémoire sur le projet, regroupée par thème. Les dates indiquent quand la décision a été prise.
+Copie, au 11 décembre 2026, de ce que Claude garde en mémoire sur le projet, regroupée par thème. Les dates indiquent quand la décision a été prise.
 
 ## Parcours
 - Développeur backend Java depuis 9 ans (en 2026), ingénieur Télécom SudParis.
